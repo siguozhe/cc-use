@@ -92,16 +92,20 @@ PROVIDERS = [
         ]
     },
     {
-        "id": "DashScope",
-        "name": "DashScope (Qwen)",
-        "base_url": "https://coding.dashscope.aliyuncs.com/apps/anthropic",
-        "default_model": "qwen3.7-plus",
+        "id": "DashScope_TokenPlan",
+        "name": "DashScope (Qwen) Token Plan",
+        "base_url": "https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic",
+        "default_model": "qwen4-max",
         "models": [
-            "qwen3.7-plus", "qwen3.6-plus", "qwen3.5-plus",
-            "qwen3-coder-next", "qwen3-coder-plus", "qwen3-max-2026-01-23",
-            "glm-5.3", "glm-5", "kimi-k2.5", "glm-4.7",
-            "qwen4-max"
-        ]
+            "qwen4-max", "qwen3.8-max", "qwen3.8-flash",
+            "qwen3.7-max", "qwen3.7-plus", "auto",
+            "deepseek-v4-pro", "deepseek-v4-pro-0813",
+            "deepseek-v4.1-flash", "deepseek-v4.1-flash-1017", "deepseek-v4-flash-0731",
+            "glm-5.3", "glm-5.2"
+        ],
+        # Haiku 用便宜快模型跑后台小任务，省额度
+        "haiku_model": "qwen3.6-flash",
+        "auto_compact_window": 983616
     },
     {
         "id": "Qianfan",

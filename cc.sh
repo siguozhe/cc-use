@@ -62,7 +62,7 @@ if [ -z "$PYTHON_CMD" ]; then
     echo "  4. Anthropic Official"
     echo "  5. Fangzhou (Ark) Agent Plan"
     echo "  6. Siliconflow"
-    echo "  7. DashScope (Qwen)"
+    echo "  7. DashScope (Qwen) Token Plan"
     echo "  8. Qianfan (Baidu) Token Plan"
     echo "  9. PPChat (Claude Code Proxy)"
     echo " 10. DashScope Pay (Qwen)"
@@ -103,9 +103,9 @@ if [ -z "$PYTHON_CMD" ]; then
             MODEL="Pro/zai-org/GLM-5.3"
             ;;
         7)
-            PROVIDER="DashScope"
-            BASE_URL="https://coding.dashscope.aliyuncs.com/apps/anthropic"
-            MODEL="qwen3.7-plus"
+            PROVIDER="DashScope_TokenPlan"
+            BASE_URL="https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic"
+            MODEL="qwen4-max"
             ;;
         8)
             PROVIDER="Qianfan"

@@ -122,7 +122,7 @@ echo   3. Kimi (Moonshot AI)
 echo   4. Anthropic Official
 echo   5. Fangzhou (Ark) Agent Plan
 echo   6. Siliconflow
-echo   7. DashScope (Qwen)
+echo   7. DashScope (Qwen) Token Plan
 echo   8. Qianfan (Baidu) Token Plan
 echo   9. PPChat (Claude Code Proxy)
 echo   10. DashScope Pay (Qwen)
@@ -156,9 +156,9 @@ if "%CHOICE%"=="1" (
     set "BASE_URL=https://api.siliconflow.cn/"
     set "MODEL=Pro/zai-org/GLM-5.3"
 ) else if "%CHOICE%"=="7" (
-    set "PROVIDER=DashScope"
-    set "BASE_URL=https://coding.dashscope.aliyuncs.com/apps/anthropic"
-    set "MODEL=qwen3.7-plus"
+    set "PROVIDER=DashScope_TokenPlan"
+    set "BASE_URL=https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic"
+    set "MODEL=qwen4-max"
 ) else if "%CHOICE%"=="8" (
     set "PROVIDER=Qianfan"
     set "BASE_URL=https://qianfan.baidubce.com/anthropic/tokenplan/personal"

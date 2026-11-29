@@ -129,7 +129,7 @@ cc.bat
 | 4 | Anthropic 官方 | claude-opus-5-5 | claude-sonnet-5-5, claude-haiku-5-5, claude-fable-5-2, claude-opus-5, claude-sonnet-5 | `https://api.anthropic.com` |
 | 5 | 火山方舟 (Ark) Agent Plan | ark-code-latest | doubao-seed-evolving, doubao-seed-2.1-pro, doubao-seed-2.1-lite, doubao-seed-2.0-mini, glm-5.3, glm-5.3-flash, deepseek-v4.1-flash, deepseek-v4.1-flash-economy, deepseek-v4-flash, deepseek-v4-pro, kimi-k3.1-pro, kimi-k2.8-preview | `https://ark.cn-beijing.volces.com/api/plan` |
 | 6 | Siliconflow | Pro/zai-org/GLM-5.3 | Pro/zai-org/GLM-5.3-Flash, Pro/deepseek-ai/DeepSeek-V4.1-Flash, Pro/deepseek-ai/DeepSeek-V4-Pro, Pro/moonshotai/Kimi-K3, Pro/moonshotai/Kimi-K2.7-Code, Qwen/Qwen3.8-27B | `https://api.siliconflow.cn/` |
-| 7 | 通义千问 (DashScope) | qwen3.7-plus | qwen3.6-plus, qwen3.5-plus, qwen3-coder-next, qwen3-coder-plus, qwen3-max-2026-01-23, glm-5.3, glm-5, kimi-k2.5, glm-4.7, qwen4-max | `https://coding.dashscope.aliyuncs.com/apps/anthropic` |
+| 7 | 通义千问 (DashScope) Token Plan | qwen4-max | qwen3.8-max, qwen3.8-flash, qwen3.7-max, qwen3.7-plus, auto, deepseek-v4-pro, deepseek-v4-pro-0813, deepseek-v4.1-flash, deepseek-v4.1-flash-1017, deepseek-v4-flash-0731, glm-5.3, glm-5.2 | `https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic` |
 | 8 | 百度千帆 (Qianfan) Token Plan | qianfan-code-latest | ernie-5.5-flash-preview, ernie-light-dt-1.0, glm-5.3, glm-5.2, glm-5.1, glm-5.3-flash, deepseek-v4.1-flash, deepseek-v4.1-flash-1017, deepseek-v4-pro, deepseek-v4-pro-0813, deepseek-v4-flash-0731, unlimited-ocr-2 | `https://qianfan.baidubce.com/anthropic/tokenplan/personal` |
 | 9 | PPChat (Claude Code 代理) | claude-sonnet-5-5 | claude-opus-5-5, claude-haiku-5-5, claude-fable-5-2 | `https://code.ppchat.vip` |
 | 10 | 通义千问付费 (DashScope Pay) | qwen4-max | qwen3.8-max, qwen3.8-flash, qwen3.8-27b, qwen3.7-plus, qwen3.7-max, qwen3.7-flash, qwen3-coder-next, qwen3-coder-plus, glm-5.3, glm-5.2, deepseek-v4.1-flash, deepseek-v4-pro, deepseek-v4-pro-0813, kimi-k3.1-pro, kimi-k2.7-code, kimi-k2.6 | `https://dashscope.aliyuncs.com/apps/anthropic` |
@@ -149,6 +149,13 @@ cc.bat
   - 自动设置压缩窗口为 1M tokens（`CLAUDE_CODE_AUTO_COMPACT_WINDOW=1000000`）
   - 可在 Claude Code 会话中输入 `/effort` 切换思考强度
 - **Siliconflow (选项 6)**：会自动添加 `CLAUDE_CODE_ADDITIONAL_REQUEST_BODY` 启用思考模式
+- **DashScope Token Plan (选项 7)**：
+  - 百炼 Token Plan 订阅端点（华北2 北京），需使用 **Token Plan 专属 API Key**，与普通百炼 Key 不通用
+  - 默认模型 `qwen4-max`；`auto` 由平台自动选模型
+  - 仅收录编程能力较强的模型，图像/语音/视频类（qwen-image、qwen-audio、wan、happyhorse 等）未纳入
+  - Haiku 模型自动使用 `qwen3.6-flash`（后台小任务省额度）
+  - 自动设置压缩窗口 `CLAUDE_CODE_AUTO_COMPACT_WINDOW=983616`
+  - 新加坡地域可改用 `https://token-plan.ap-southeast-1.maas.aliyuncs.com/apps/anthropic`
 - **DashScope Pay (选项 10)**：
   - 使用百炼按量计费端点，默认模型 `qwen4-max`（1M 上下文，最大输出 131072）
   - 百炼推荐使用业务空间专属域名：`https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/apps/anthropic`（`{WorkspaceId}` 见控制台业务空间详情）；原 `https://dashscope.aliyuncs.com` 仍可用
