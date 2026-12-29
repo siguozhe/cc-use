@@ -100,7 +100,8 @@ PROVIDERS = [
             "qwen4-max", "qwen3.8-max", "qwen3.8-flash",
             "qwen3.7-max", "qwen3.7-plus", "auto",
             "deepseek-v4-pro", "deepseek-v4-pro-0813",
-            "deepseek-v4.1-flash", "deepseek-v4.1-flash-1017", "deepseek-v4-flash-0731",
+            "deepseek-v4.1-flash", "deepseek-v4.1-flash-1214", "deepseek-v4.1-flash-1017",
+            "deepseek-v4-flash-0731",
             "glm-5.3", "glm-5.2"
         ],
         # Haiku 用便宜快模型跑后台小任务，省额度
@@ -142,7 +143,8 @@ PROVIDERS = [
             "qwen3.7-plus", "qwen3.7-max", "qwen3.7-flash",
             "qwen3-coder-next", "qwen3-coder-plus",
             "glm-5.3", "glm-5.2",
-            "deepseek-v4.1-flash", "deepseek-v4-pro", "deepseek-v4-pro-0813",
+            "deepseek-v4.1-flash", "deepseek-v4.1-flash-1214",
+            "deepseek-v4-pro", "deepseek-v4-pro-0813",
             "kimi-k3.1-pro", "kimi-k2.7-code", "kimi-k2.6"
         ]
     },
