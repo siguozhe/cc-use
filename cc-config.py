@@ -157,6 +157,20 @@ PROVIDERS = [
             "qwen3-max", "deepseek-v3", "deepseek-v3.2",
             "kimi-k2", "gemini-3-pro-preview"
         ]
+    },
+    {
+        "id": "OpenCodeGo",
+        "name": "OpenCode Go",
+        "base_url": "https://opencode.ai/inference/go/anthropic",
+        "default_model": "deepseek-v4.1-flash",
+        "models": [
+            "deepseek-v4.1-flash", "step-5", "kimi-k3.1-pro", "glm-5.3",
+            "kimi-k3.2-flash", "claude-haiku-5-5", "gpt-6-luna",
+            "subq-savant-1.5", "hy4-flash"
+        ],
+        # Haiku 用额度大的便宜模型跑后台小任务
+        "haiku_model": "hy4-flash",
+        "auto_compact_window": 1000000
     }
 ]
 

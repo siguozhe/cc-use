@@ -1,6 +1,6 @@
 # Claude Code 一键安装与配置脚本
 
-一套 Claude Code 的一键安装和 API 配置脚本，支持 Linux/macOS 和 Windows，内置 11 个 API 提供商。
+一套 Claude Code 的一键安装和 API 配置脚本，支持 Linux/macOS 和 Windows，内置 12 个 API 提供商。
 
 ## 功能特性
 
@@ -134,6 +134,7 @@ cc.bat
 | 9 | PPChat (Claude Code 代理) | claude-sonnet-5-5 | claude-opus-5-5, claude-haiku-5-5, claude-fable-5-2 | `https://code.ppchat.vip` |
 | 10 | 通义千问付费 (DashScope Pay) | qwen4-max | qwen3.8-max, qwen3.8-flash, qwen3.8-27b, qwen3.7-plus, qwen3.7-max, qwen3.7-flash, qwen3-coder-next, qwen3-coder-plus, glm-5.3, glm-5.2, deepseek-v4.1-flash, deepseek-v4.1-flash-1214, deepseek-v4-pro, deepseek-v4-pro-0813, kimi-k3.1-pro, kimi-k2.7-code, kimi-k2.6 | `https://dashscope.aliyuncs.com/apps/anthropic` |
 | 11 | CLI Proxy API (本地 2222) | qwen3-max | deepseek-v3, deepseek-v3.2, kimi-k2, gemini-3-pro-preview | `http://127.0.0.1:2222` |
+| 12 | OpenCode Go | deepseek-v4.1-flash | step-5, kimi-k3.1-pro, glm-5.3, kimi-k3.2-flash, claude-haiku-5-5, gpt-6-luna, subq-savant-1.5, hy4-flash | `https://opencode.ai/inference/go/anthropic` |
 
 > 除预设模型外，每个提供商都支持输入自定义模型名称。
 
@@ -162,6 +163,14 @@ cc.bat
   - 该端点仅提供 Messages 接口，不提供 `/v1/models`，部分客户端的模型探测会返回 404
   - `temperature` 取值范围为 `[0, 2)`，与 Anthropic 官方的 `[0, 1]` 不同
   - 思考强度建议用 `output_config.effort` 控制，`thinking.budget_tokens` 即将废弃
+- **OpenCode Go (选项 12)**：
+  - OpenCode Go 订阅端点（Anthropic Messages 兼容，网关会把非 Anthropic 原生模型的请求自动转换）
+  - 需使用带 Go 订阅工作区的 API Key（`oc_sk_...`）；不要手写 `/v1/messages`，Claude Code 会自动追加
+  - 默认模型 `deepseek-v4.1-flash`（DeepSeek V4.1 Flash 1214，1M 上下文）
+  - 仅收录 9 个热门模型，完整的 Go 模型列表以 `https://opencode.ai/zen/go/v1/models` 为准
+  - Haiku 模型自动使用 `hy4-flash`（后台任务额度大、价格低）
+  - 自动设置压缩窗口 `CLAUDE_CODE_AUTO_COMPACT_WINDOW=1000000`
+  - 按量计费的用户可改用 Console 端点 `https://opencode.ai/inference/anthropic`
 - **VS Code 插件用户**：如果使用 VS Code 插件，需要关闭 thinking 模式。请在 VS Code 设置中搜索 `claude-code.disableThinking` 并启用该选项，或在 `settings.json` 中添加：
   ```json
   {

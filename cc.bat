@@ -127,8 +127,9 @@ echo   8. Qianfan (Baidu) Token Plan
 echo   9. PPChat (Claude Code Proxy)
 echo   10. DashScope Pay (Qwen)
 echo   11. CLI Proxy API (Local 2222)
+echo   12. OpenCode Go
 echo.
-set /p "CHOICE=Enter your choice [1-11]: "
+set /p "CHOICE=Enter your choice [1-12]: "
 
 :: 根据选择设置变量
 if "%CHOICE%"=="1" (
@@ -175,6 +176,10 @@ if "%CHOICE%"=="1" (
     set "PROVIDER=CLIProxyAPI"
     set "BASE_URL=http://127.0.0.1:2222"
     set "MODEL=qwen3-max"
+) else if "%CHOICE%"=="12" (
+    set "PROVIDER=OpenCodeGo"
+    set "BASE_URL=https://opencode.ai/inference/go/anthropic"
+    set "MODEL=deepseek-v4.1-flash"
 ) else (
     echo Invalid choice
     pause

@@ -67,8 +67,9 @@ if [ -z "$PYTHON_CMD" ]; then
     echo "  9. PPChat (Claude Code Proxy)"
     echo " 10. DashScope Pay (Qwen)"
     echo " 11. CLI Proxy API (本地 2222)"
+    echo " 12. OpenCode Go"
     echo ""
-    read -p "Enter your choice [1-11]: " CHOICE
+    read -p "Enter your choice [1-12]: " CHOICE
 
     # 根据选择设置变量
     case $CHOICE in
@@ -126,6 +127,11 @@ if [ -z "$PYTHON_CMD" ]; then
             PROVIDER="CLIProxyAPI"
             BASE_URL="http://127.0.0.1:2222"
             MODEL="qwen3-max"
+            ;;
+        12)
+            PROVIDER="OpenCodeGo"
+            BASE_URL="https://opencode.ai/inference/go/anthropic"
+            MODEL="deepseek-v4.1-flash"
             ;;
         *)
             echo "Invalid selection."
